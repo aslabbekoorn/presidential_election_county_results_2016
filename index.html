@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoloChat Robot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hologram-panel">
+      <div id="hologram-canvas" aria-label="3D hologram robot"></div>
+      <div class="holo-glow"></div>
+      <p class="holo-caption">HoloBot • Online</p>
+    </section>
+
+    <section class="chat-panel" aria-label="chat interface">
+      <header>
+        <h1>Chat with HoloBot</h1>
+        <p>Set your OpenAI API key to enable real model responses.</p>
+      </header>
+
+      <div class="api-controls">
+        <label for="apiKeyInput">OpenAI API key (optional)</label>
+        <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" />
+      </div>
+
+      <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+      <form id="chatForm" class="chat-form">
+        <input id="messageInput" type="text" placeholder="Ask me anything..." required />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
