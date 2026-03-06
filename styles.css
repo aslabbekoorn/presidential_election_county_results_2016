@@ -1,0 +1,163 @@
+:root {
+  color-scheme: dark;
+  --bg: #050713;
+  --panel: #0e1222;
+  --panel-border: #233156;
+  --text: #d9e4ff;
+  --accent: #53d6ff;
+  --accent-soft: rgba(83, 214, 255, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top, #102146, var(--bg) 60%);
+  color: var(--text);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.hologram-panel,
+.chat-panel {
+  background: linear-gradient(160deg, rgba(19, 27, 49, 0.95), rgba(9, 14, 32, 0.95));
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hologram-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#hologram-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 72vh;
+}
+
+.holo-glow {
+  position: absolute;
+  inset: auto 20% 8% 20%;
+  height: 20px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(83, 214, 255, 0.8), transparent 70%);
+  filter: blur(5px);
+}
+
+.holo-caption {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.75rem;
+  margin: 0;
+  color: #9ddfff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.4rem;
+}
+
+header p,
+label {
+  margin: 0;
+  color: #afc3ef;
+  font-size: 0.9rem;
+}
+
+.api-controls {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+input,
+button {
+  border-radius: 10px;
+  border: 1px solid #2c3f6d;
+  background: #0a1020;
+  color: var(--text);
+  padding: 0.7rem 0.8rem;
+  font-size: 1rem;
+}
+
+.chat-log {
+  flex: 1;
+  margin-top: 0.9rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-right: 0.2rem;
+}
+
+.message {
+  max-width: 85%;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: rgba(83, 214, 255, 0.2);
+  border: 1px solid rgba(83, 214, 255, 0.4);
+}
+
+.message.bot {
+  align-self: flex-start;
+  background: rgba(197, 214, 255, 0.11);
+  border: 1px solid rgba(197, 214, 255, 0.2);
+}
+
+.chat-form {
+  margin-top: 0.8rem;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: 1fr auto;
+}
+
+button {
+  cursor: pointer;
+  background: linear-gradient(135deg, #1da8d4, #2664f2);
+  border-color: transparent;
+  min-width: 90px;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  #hologram-canvas {
+    min-height: 48vh;
+  }
+}
